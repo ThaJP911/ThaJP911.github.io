@@ -41,3 +41,38 @@ a{color:#ffb454}
 </main>
 <footer>JustinPyle@JustinPyle.com · 913-636-3452 · Kansas City, MO</footer>
 </body></html>
+<style>
+body.geo{background:#000080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><text y="40" font-size="36">⭐</text></svg>');color:#ffff00;font-family:"Comic Sans MS",cursive;cursor:crosshair}
+body.geo .hero{background:linear-gradient(90deg,red,orange,yellow,green,blue,purple)}
+body.geo h1{color:#00ff00;text-shadow:3px 3px #ff00ff;animation:rainbow 1s infinite}
+body.geo .card,body.geo .stat{background:#c0c0c0;color:#000;border:4px ridge #fff;border-radius:0}
+body.geo .chip{background:#ff00ff;color:#ffff00;border:2px dashed #00ffff;border-radius:0}
+body.geo h2{color:#00ffff}
+body.geo .btn{background:#00ff00;color:#ff0000;border-radius:0;border:3px outset #fff}
+@keyframes rainbow{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+.geo-extra{display:none;text-align:center;padding:1rem}
+body.geo .geo-extra{display:block}
+.blink{animation:blink 1s step-start infinite;color:#ff0000;font-weight:bold}
+.trail{position:fixed;pointer-events:none;font-size:18px;z-index:9999;transition:opacity .8s}
+</style>
+<div class="geo-extra"><marquee>🌟 WELCOME TO MY HOMEPAGE 🌟 BEST VIEWED AT 800x600 🌟 SIGN MY GUESTBOOK 🌟</marquee>
+<p class="blink">🚧 UNDER CONSTRUCTION 🚧</p>
+<p>You are visitor number <b style="background:#000;color:#0f0;padding:2px 8px;font-family:monospace">0001337</b></p>
+<p>📧 Email me at my AOL address 📧 · Made with Notepad · © 2000</p></div>
+<script>
+(function(){var h=document.querySelector('h1'),t;
+function on(){document.body.classList.toggle('geo')}
+h.style.cursor='pointer';h.title='';
+h.addEventListener('pointerdown',function(){t=setTimeout(on,600)});
+['pointerup','pointerleave','pointercancel'].forEach(function(e){h.addEventListener(e,function(){clearTimeout(t)})});
+var icons=['⭐','✨','💫','🌟','☄️'],i=0,last=0;
+document.addEventListener('pointermove',function(e){
+ if(!document.body.classList.contains('geo'))return;
+ var now=Date.now();if(now-last<40)return;last=now;
+ var s=document.createElement('span');s.className='trail';s.textContent=icons[i++%icons.length];
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ requestAnimationFrame(function(){s.style.opacity='0';s.style.transform='translateY(24px) rotate(180deg)'});
+ setTimeout(function(){s.remove()},850);
+});})();
+</script>
