@@ -31,4 +31,19 @@ n.addEventListener('pointerup',function(){clearTimeout(t)});
 document.getElementById('glink').onclick=function(e){e.preventDefault();var g=document.getElementById('grievance');g.style.display=g.style.display==='block'?'none':'block'};
 document.getElementById('grievance').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);
 location.href='mailto:officialgrievances@justinpyle.com?subject='+encodeURIComponent('Official Grievance JP-001')+'&body='+encodeURIComponent('Name: '+f.get('n')+'\nNature: '+f.get('t')+'\nSeverity: '+f.get('s')+'\nFacts: '+f.get('f')+'\nRemedy: '+f.get('r'))};
-</script></body></html>
+</script><style>
+#glink{font-size:1.3rem;font-weight:bold;text-decoration:none;display:inline-block;animation:rainbow .8s linear infinite,marquee 6s linear infinite alternate}
+@keyframes rainbow{0%{color:red}16%{color:orange}33%{color:yellow}50%{color:lime}66%{color:cyan}83%{color:violet}100%{color:red}}
+@keyframes marquee{from{transform:translateX(-38vw)}to{transform:translateX(38vw)}}
+.bouncer{position:fixed;font-size:2rem;pointer-events:none;z-index:5}
+.blink{animation:blink 1s steps(1) infinite;color:yellow}
+@keyframes blink{50%{opacity:0}}
+</style>
+<div class="blink" style="position:fixed;top:1rem;left:0;right:0">🚧 UNDER CONSTRUCTION 🚧 BEST VIEWED AT 800×600 🚧</div>
+<div style="position:fixed;bottom:1rem;color:#888;font-size:.8rem">visitor № 0001337 • made with Notepad</div>
+<script>
+['⭐','🎲','🏈','🚀','🎸'].forEach(function(e,i){var d=document.createElement('div');d.className='bouncer';d.textContent=e;document.body.appendChild(d);
+var x=Math.random()*innerWidth,y=Math.random()*innerHeight,vx=1.4+i*.35,vy=1.1+i*.3;
+(function step(){x+=vx;y+=vy;if(x<0||x>innerWidth-40)vx*=-1;if(y<0||y>innerHeight-40)vy*=-1;d.style.left=x+'px';d.style.top=y+'px';requestAnimationFrame(step)})();});
+</script>
+</body></html>
