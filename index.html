@@ -40,6 +40,37 @@ a{color:#ffb454}
 <p>Available immediately · Kansas City metro, willing to travel · Clean criminal record · Valid driver's license · Reliable transportation</p>
 </main>
 <footer>JustinPyle@JustinPyle.com · 913-636-3452 · Kansas City, MO</footer>
+
+<style>
+.grievance-link{display:block;text-align:center;font-size:.72rem;color:#5b6b7d;margin:1rem 0 2rem;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+#grievance{display:none;max-width:560px;margin:0 auto 2.5rem;background:#fff;color:#111;border:2px solid #111;padding:1.4rem;font-family:Georgia,serif}
+#grievance.open{display:block}
+#grievance h3{text-align:center;text-transform:uppercase;letter-spacing:.08em;margin:.2rem 0}
+#grievance .seal{text-align:center;font-size:2rem}
+#grievance label{display:block;font-size:.85rem;font-weight:bold;margin:.9rem 0 .25rem;text-transform:uppercase}
+#grievance input,#grievance select,#grievance textarea{width:100%;padding:.55rem;border:1px solid #333;font-family:inherit}
+#grievance button{margin-top:1.1rem;width:100%;padding:.8rem;background:#111;color:#fff;border:0;font-weight:bold;letter-spacing:.06em;cursor:pointer}
+.fineprint{font-size:.7rem;color:#555;margin-top:.8rem}
+</style>
+<button class="grievance-link" onclick="document.getElementById('grievance').classList.toggle('open')">file an official grievance</button>
+<form id="grievance" onsubmit="return fileGrievance(event)">
+<div class="seal">⚖️</div><h3>Official Grievance Submission</h3>
+<p style="text-align:center;font-size:.85rem">Office of Grievances · Justin Pyle, Kansas City, MO<br>Form JP-001 · Rev. 2026</p>
+<label>Your full legal name (or alias)</label><input id="g-name" required>
+<label>Nature of grievance</label><select id="g-type"><option>General dissatisfaction</option><option>He knows what he did</option><option>Crimes against fashion</option><option>Excessive confidence</option><option>Other (specify below, gravely)</option></select>
+<label>Severity (1 = mild, 10 = federal)</label><input id="g-sev" type="range" min="1" max="10" value="5">
+<label>Statement of facts</label><textarea id="g-body" rows="5" required placeholder="Be specific. Dates, times, witnesses. The Office takes this very seriously."></textarea>
+<label>Requested remedy</label><input id="g-remedy" placeholder="Apology, snacks, exile, etc.">
+<button type="submit">SUBMIT FOR OFFICIAL REVIEW</button>
+<p class="fineprint">By submitting, you affirm under penalty of mild embarrassment that the above is true to the best of your knowledge. Grievances are reviewed in the order received, which is to say, eventually. No refunds.</p>
+</form>
+<script>
+function fileGrievance(e){e.preventDefault();
+var subject='OFFICIAL GRIEVANCE: '+document.getElementById('g-type').value;
+var body='Name: '+document.getElementById('g-name').value+'\nNature: '+document.getElementById('g-type').value+'\nSeverity: '+document.getElementById('g-sev').value+'/10\n\nStatement of facts:\n'+document.getElementById('g-body').value+'\n\nRequested remedy: '+document.getElementById('g-remedy').value+'\n\n— Filed via Form JP-001';
+location.href='mailto:officialgrievances@justinpyle.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+return false;}
+</script>
 </body></html>
 <style>
 body.geo{background:#000080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><text y="40" font-size="36">⭐</text></svg>');color:#ffff00;font-family:"Comic Sans MS",cursive;cursor:crosshair}
