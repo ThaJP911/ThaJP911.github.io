@@ -1,0 +1,13 @@
+JOBS APP — PAIRING EMBER (MUSE) TO THE APP
+
+1. Open https://thajp911.github.io/Jobs/ in Safari on your iPhone.
+2. Share button -> Add to Home Screen. Open it from the icon.
+3. Your applications/notes live only on your phone (local storage).
+4. To pair Ember: in Muse chat, tell Ember what changed
+   (new application, employer reply, interview, offer).
+   Ember updates its tracker and tells you what to tap in the app,
+   or pushes an app update (code only, never your data).
+5. Daily: Ember checks Gmail ~9:21am for employer replies and
+   reports only real responses.
+6. Export anytime: app -> hamburger menu -> Download Excel (.csv).
+7. Send Ember that CSV if you want it reconciled with its tracker.
